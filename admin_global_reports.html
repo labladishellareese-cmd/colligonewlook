@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Inter font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Style for active tab */
+        .tab-btn-active {
+            border-bottom-color: #2563EB; /* border-blue-600 */
+            color: #2563EB; /* text-blue-600 */
+            font-weight: 600;
+        }
+         /* Custom styling for select to remove default arrow */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="flex min-h-screen">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white shadow-lg flex-shrink-0">
+            <div class="p-6">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <span class="font-serif text-3xl font-bold text-blue-600">रक</span>
+                    <span class="text-lg font-semibold text-gray-700">@Rahulkumar</span>
+                </div>
+            </div>
+
+            <div class="px-4 py-2 border-t">
+                <p class="text-lg font-semibold text-gray-900">Admin User</p>
+                <p class="text-sm text-gray-500">System Administrator</p>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="mt-4 px-2 space-y-1">
+                <a href="admin_dashboard.html" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6A2.25 2.25 0 0115.75 3.75h2.25A2.25 2.25 0 0120.25 6v2.25a2.25 2.25 0 01-2.25 2.25h-2.25A2.25 2.25 0 0113.5 8.25V6zM13.5 15.75A2.25 2.25 0 0115.75 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                    Dashboard
+                </a>
+                <a href="admin_manage_teachers.html" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                    Manage Teachers
+                </a>
+                <a href="admin_manage_students.html" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.75 0 11-6.75 0 3.375 3.75 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.375 12.375 0 0110.5 21c-2.372 0-4.556-.64-6.397-1.766z" /></svg>
+                    Manage Students
+                </a>
+                <a href="admin_manage_classes.html" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" /></svg>
+                    Manage Classes
+                </a>
+                <a href="admin_global_reports.html" class="flex items-center px-4 py-3 bg-blue-100 text-blue-600 font-semibold rounded-lg">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" /></svg>
+                    Global Reports
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 lg:p-10">
+            
+            <!-- Top Header -->
+            <header class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <h1 class="text-3xl font-bold text-gray-900">Attendance Management & Reports</h1>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Profile Dropdown -->
+                    <div class="relative" id="profileDropdownContainer">
+                        <button id="profileButton" class="flex items-center gap-2 bg-white p-2 rounded-lg border border-gray-300">
+                            <img src="https://placehold.co/32x32/6366F1/E0E7FF?text=A" alt="Admin User" class="w-8 h-8 rounded-full">
+                            <span class="text-sm font-medium">Admin User</span>
+                            <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="profileMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-1 hidden z-20">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Profile</a>
+                            <a href="login.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Date Filter -->
+            <div class="mb-6 bg-white p-4 rounded-xl shadow-md border border-gray-200 flex items-center gap-4">
+                <label for="reportDate" class="block text-sm font-medium text-gray-700">Select Date:</label>
+                <input type="date" id="reportDate" name="reportDate" class="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" value="2025-11-15">
+                <span id="reminderMessage" class="text-sm text-green-600"></span>
+            </div>
+
+            <!-- Tab Headers -->
+            <div class="border-b border-gray-200 mb-6">
+                <nav class="-mb-px flex gap-6" aria-label="Tabs">
+                    <button id="tab-btn-integrity" class="tab-btn tab-btn-active whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Missing Submissions
+                    </button>
+                    <button id="tab-btn-summary" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Summary Reports
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tab Content Panels -->
+            <div>
+                <!-- Panel 1: Data Integrity / Missing Submissions (Default) -->
+                <div id="tab-panel-integrity" class="tab-panel">
+                    <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                        <h2 class="text-xl font-semibold mb-4 text-red-600">Missing Submissions for 15 Nov 2025</h2>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 text-sm">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Teacher</th>
+                                        <!-- UPDATED: Separated Columns -->
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Grade</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Section</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Subject</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Status</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="missing-row" data-teacher="Bob Smith" data-grade="Grade 9" data-section="Section A" data-subject="Math">
+                                        <td class="px-4 py-3 font-medium">Bob Smith</td>
+                                        <!-- UPDATED: Separated Data -->
+                                        <td class="px-4 py-3 text-gray-600">Grade 9</td>
+                                        <td class="px-4 py-3 text-gray-600">Section A</td>
+                                        <td class="px-4 py-3 text-gray-600">Math</td>
+                                        <td class="px-4 py-3">
+                                            <span class="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800">Missing</span>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <button class="send-reminder-btn text-sm bg-blue-50 hover:bg-blue-100 text-blue-600 font-medium py-2 px-3 rounded-lg">
+                                                Send Reminder
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="missing-row" data-teacher="Jane Cooper" data-grade="Grade 9" data-section="Section B" data-subject="Math">
+                                        <td class="px-4 py-3 font-medium">Jane Cooper</td>
+                                        <!-- UPDATED: Separated Data -->
+                                        <td class="px-4 py-3 text-gray-600">Grade 9</td>
+                                        <td class="px-4 py-3 text-gray-600">Section B</td>
+                                        <td class="px-4 py-3 text-gray-600">Math</td>
+                                        <td class="px-4 py-3">
+                                            <span class="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800">Missing</span>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <button class="send-reminder-btn text-sm bg-blue-50 hover:bg-blue-100 text-blue-600 font-medium py-2 px-3 rounded-lg">
+                                                Send Reminder
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Summary Reports -->
+                <div id="tab-panel-summary" class="tab-panel hidden">
+                    
+                    <!-- NEW: Filter Bar for Summary -->
+                    <div class="bg-white p-4 rounded-xl shadow-md border border-gray-200 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3">Filter Summary</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                            <!-- Filter by Grade -->
+                            <div class="relative">
+                                <label for="summaryFilterGrade" class="block text-sm font-medium text-gray-700 mb-1">Grade</label>
+                                <select id="summaryFilterGrade" class="summary-filter-select w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="all">All Grades</option>
+                                    <option value="Grade 9">Grade 9</option>
+                                    <option value="Grade 10">Grade 10</option>
+                                    <option value="Grade 11">Grade 11</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 top-6 flex items-center px-3 pointer-events-none">
+                                    <svg class="w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                                </div>
+                            </div>
+                            <!-- Filter by Section -->
+                            <div class="relative">
+                                <label for="summaryFilterSection" class="block text-sm font-medium text-gray-700 mb-1">Section</label>
+                                <select id="summaryFilterSection" class="summary-filter-select w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="all">All Sections</option>
+                                    <option value="Section A">Section A</option>
+                                    <option value="Section B">Section B</option>
+                                    <option value="(All)">(All)</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 top-6 flex items-center px-3 pointer-events-none">
+                                    <svg class="w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                                </div>
+                            </div>
+                            <!-- Filter by Teacher -->
+                            <div class="relative">
+                                <label for="summaryFilterTeacher" class="block text-sm font-medium text-gray-700 mb-1">Teacher</label>
+                                <select id="summaryFilterTeacher" class="summary-filter-select w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="all">All Teachers</option>
+                                    <option value="Jane Cooper">Jane Cooper</option>
+                                    <option value="Bob Smith">Bob Smith</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 top-6 flex items-center px-3 pointer-events-none">
+                                    <svg class="w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                                </div>
+                            </div>
+                            <!-- Filter by Subject -->
+                            <div class="relative">
+                                <label for="summaryFilterSubject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                                <input type="text" id="summaryFilterSubject" class="summary-filter-select w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Search subject...">
+                            </div>
+                            <!-- Reset Button -->
+                            <div class="flex items-end">
+                                <button id="summaryResetFilters" class="w-full bg-gray-200 text-gray-700 py-2 px-4 rounded-md font-semibold hover:bg-gray-300">
+                                    Reset Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div id="summaryStats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                            <p class="text-sm text-gray-500 mb-1">Attendance</p>
+                            <p id="stat-attendance" class="text-4xl font-bold text-gray-900">91%</p>
+                            <span id="stat-attendance-change" class="text-sm text-red-600 font-medium">-1.5%</span>
+                            <span class="text-sm text-gray-500"> vs last month</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                            <p class="text-sm text-gray-500 mb-1">Total Absences</p>
+                            <p id="stat-absences" class="text-4xl font-bold text-gray-900">124</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                            <p class="text-sm text-gray-500 mb-1">Total Lates</p>
+                            <p id="stat-lates" class="text-4xl font-bold text-gray-900">88</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                            <p class="text-sm text-gray-500 mb-1">Classes Below 80%</p>
+                            <p id="stat-below-80" class="text-4xl font-bold text-red-600">3</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Report by Class Table -->
+                    <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                        <h2 class="text-xl font-semibold mb-4">Summary by Class (This Month)</h2>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 text-sm">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <!-- UPDATED: Separated Columns -->
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Grade</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Section</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Subject</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Teacher</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Students</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Attendance %</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Absences</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-medium text-gray-500 uppercase">Lates</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200" id="summaryTableBody">
+                                    <tr class="summary-row">
+                                        <!-- UPDATED: Separated Data -->
+                                        <td class="px-4 py-3 font-medium" data-column="grade">Grade 10</td>
+                                        <td class="px-4 py-3 text-gray-600" data-column="section">(All)</td>
+                                        <td class="px-4 py-3 font-medium" data-column="subject">History</td>
+                                        <td class="px-4 py-3 text-gray-600" data-column="teacher">Jane Cooper</td>
+                                        <td class="px-4 py-3 text-gray-600">30</td>
+                                        <td class="px-4 py-3 font-medium text-green-600">95%</td>
+                                        <td class="px-4 py-3 text-gray-600">28</td>
+                                        <td class="px-4 py-3 text-gray-600">15</td>
+                                    </tr>
+                                    <tr class="summary-row">
+                                        <!-- UPDATED: Separated Data -->
+                                        <td class="px-4 py-3 font-medium" data-column="grade">Grade 9</td>
+                                        <td class="px-4 py-3 text-gray-600" data-column="section">Section A</td>
+                                        <td class="px-4 py-3 font-medium" data-column="subject">Math</td>
+                                        <td class="px-4 py-3 text-gray-600" data-column="teacher">Bob Smith</td>
+                                        <td class="px-4 py-3 text-gray-600">28</td>
+                                        <td class="px-4 py-3 font-medium text-green-600">92%</td>
+                                        <td class="px-4 py-3 text-gray-600">35</td>
+                                        <td class="px-4 py-3 text-gray-600">22</td>
+                                    </tr>
+                                    <tr class="summary-row">
+                                        <!-- UPDATED: Separated Data -->
+                                        <td class="px-4 py-3 font-medium" data-column="grade">Grade 11</td>
+                                        <td class="px-4 py-3 text-gray-600" data-column="section">(All)</td>
+                                        <td class="px-4 py-3 font-medium" data-column="subject">Physics</td>
+                                        <td class="px-4 py-3 text-gray-600" data-column="teacher">Bob Smith</td>
+                                        <td class="px-4 py-3 text-gray-600">25</td>
+                                        <td class="px-4 py-3 font-medium text-red-600">72%</td>
+                                        <td class="px-4 py-3 text-gray-600">60</td>
+                                        <td class="px-4 py-3 text-gray-600">18</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <footer class="text-center text-sm text-gray-500 mt-8">
+                Copyright © 2025 OMPASSIVE. All rights reserved. Template by <a href="#" class="text-blue-600">OMPASSIVE</a>.
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // --- Profile Dropdown Logic ---
+        const profileButton = document.getElementById('profileButton');
+        const profileMenu = document.getElementById('profileMenu');
+        const dropdownContainer = document.getElementById('profileDropdownContainer');
+
+        if (profileButton) {
+            profileButton.addEventListener('click', () => {
+                profileMenu.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (event) => {
+                if (!dropdownContainer.contains(event.target)) {
+                    profileMenu.classList.add('hidden');
+                }
+            });
+        }
+
+        // --- Tab Switching Logic ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        
+        tabButtons.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Deactivate all
+                tabButtons.forEach(t => t.classList.remove('tab-btn-active'));
+                tabPanels.forEach(p => p.classList.add('hidden'));
+
+                // Activate clicked
+                tab.classList.add('tab-btn-active');
+                const targetPanelId = tab.id.replace('btn', 'panel');
+                if (document.getElementById(targetPanelId)) { // Check if panel exists
+                    document.getElementById(targetPanelId).classList.remove('hidden');
+                }
+            });
+        });
+
+        // --- Send Reminder Logic ---
+        const reminderMessage = document.getElementById('reminderMessage');
+        const integrityPanel = document.getElementById('tab-panel-integrity');
+        if (integrityPanel) {
+            integrityPanel.addEventListener('click', function(e) {
+                if (e.target.classList.contents.contains('send-reminder-btn')) {
+                    e.target.textContent = 'Sending...';
+                    e.target.disabled = true;
+                    
+                    setTimeout(() => {
+                        e.target.textContent = 'Reminder Sent';
+                        e.target.classList.remove('bg-blue-50', 'hover:bg-blue-100', 'text-blue-600');
+                        e.target.classList.add('bg-gray-200', 'text-gray-500');
+                        
+                        reminderMessage.textContent = 'Reminder sent!';
+                        setTimeout(() => { reminderMessage.textContent = ''; }, 2000);
+                    }, 1000);
+                }
+            });
+        }
+
+        // --- NEW: Summary Filter Logic ---
+        const summaryFilterSelects = document.querySelectorAll('.summary-filter-select');
+        const summaryResetFiltersBtn = document.getElementById('summaryResetFilters');
+        const summaryStats = {
+            attendance: document.getElementById('stat-attendance'),
+            attendanceChange: document.getElementById('stat-attendance-change'),
+            absences: document.getElementById('stat-absences'),
+            lates: document.getElementById('stat-lates'),
+            below80: document.getElementById('stat-below-80'),
+        };
+
+        const originalStats = {
+            attendance: "91%",
+            attendanceChange: "-1.5%",
+            absences: "124",
+            lates: "88",
+            below80: "3"
+        };
+        
+        const filteredStats = {
+            attendance: "95%",
+            attendanceChange: "+2.0%",
+            absences: "28",
+            lates: "15",
+            below80: "0"
+        };
+
+        function filterSummaryTable() {
+            const gradeFilter = document.getElementById('summaryFilterGrade').value;
+            const sectionFilter = document.getElementById('summaryFilterSection').value;
+            const teacherFilter = document.getElementById('summaryFilterTeacher').value;
+            const subjectFilter = document.getElementById('summaryFilterSubject').value.toLowerCase();
+
+            const rows = document.querySelectorAll('#summaryTableBody tr.summary-row');
+            let isFiltered = false;
+
+            rows.forEach(row => {
+                const gradeCell = row.querySelector('[data-column="grade"]').textContent;
+                const sectionCell = row.querySelector('[data-column="section"]').textContent;
+                const teacherCell = row.querySelector('[data-column="teacher"]').textContent.trim();
+                const subjectCell = row.querySelector('[data-column="subject"]').textContent.toLowerCase();
+
+                const gradeMatch = (gradeFilter === 'all' || gradeCell === gradeFilter);
+                const sectionMatch = (sectionFilter === 'all' || sectionCell === sectionFilter);
+                const teacherMatch = (teacherFilter === 'all' || teacherCell === teacherFilter);
+                const subjectMatch = (subjectFilter === '' || subjectCell.includes(subjectFilter));
+
+                if (gradeMatch && sectionMatch && teacherMatch && subjectMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Check if any filter is active
+            if (gradeFilter !== 'all' || sectionFilter !== 'all' || teacherFilter !== 'all' || subjectFilter !== '') {
+                isFiltered = true;
+            }
+
+            // --- Simulate Stat Card Update ---
+            if (isFiltered) {
+                // Apply filtered (simulated) stats
+                summaryStats.attendance.textContent = filteredStats.attendance;
+                summaryStats.attendanceChange.textContent = filteredStats.attendanceChange;
+                summaryStats.attendanceChange.classList.remove('text-red-600');
+                summaryStats.attendanceChange.classList.add('text-green-600');
+                summaryStats.absences.textContent = filteredStats.absences;
+                summaryStats.lates.textContent = filteredStats.lates;
+                summaryStats.below80.textContent = filteredStats.below80;
+                summaryStats.below80.classList.remove('text-red-600');
+                summaryStats.below80.classList.add('text-green-600'); // Or gray if 0
+            } else {
+                // Restore original stats
+                summaryStats.attendance.textContent = originalStats.attendance;
+                summaryStats.attendanceChange.textContent = originalStats.attendanceChange;
+                summaryStats.attendanceChange.classList.add('text-red-600');
+                summaryStats.attendanceChange.classList.remove('text-green-600');
+                summaryStats.absences.textContent = originalStats.absences;
+                summaryStats.lates.textContent = originalStats.lates;
+                summaryStats.below80.textContent = originalStats.below80;
+                summaryStats.below80.classList.add('text-red-600');
+                summaryStats.below80.classList.remove('text-green-600');
+            }
+        }
+
+        summaryFilterSelects.forEach(select => {
+            select.addEventListener('input', filterSummaryTable); // 'input' works for text and select
+        });
+
+        summaryResetFiltersBtn.addEventListener('click', () => {
+            document.getElementById('summaryFilterGrade').value = 'all';
+            document.getElementById('summaryFilterSection').value = 'all';
+            document.getElementById('summaryFilterTeacher').value = 'all';
+            document.getElementById('summaryFilterSubject').value = '';
+            filterSummaryTable();
+        });
+
+    </script>
+</body>
+</html>

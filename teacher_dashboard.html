@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Inter font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="flex min-h-screen">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white shadow-md flex-shrink-0">
+            <div class="p-6">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <span class="font-serif text-3xl font-bold text-blue-600">रक</span>
+                    <span class="text-lg font-semibold text-gray-700">@Rahulkumar</span>
+                </div>
+            </div>
+
+            <div class="px-4 py-2 border-t">
+                <p class="text-lg font-semibold text-gray-900">Jane Cooper</p>
+                <p class="text-sm text-gray-500">Teacher - Grade 10</p>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="mt-4 px-2">
+                <a href="#" class="flex items-center px-4 py-3 bg-blue-100 text-blue-600 font-semibold rounded-lg">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6A2.25 2.25 0 0115.75 3.75h2.25A2.25 2.25 0 0120.25 6v2.25a2.25 2.25 0 01-2.25 2.25h-2.25A2.25 2.25 0 0113.5 8.25V6zM13.5 15.75A2.25 2.25 0 0115.75 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" /></svg>
+                    Attendance Report
+                </a>
+                <a href="add_student.html" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.375 12.375 0 0110.5 21c-2.372 0-4.556-.64-6.397-1.766z" /></svg>
+                    Add Student
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 lg:p-10">
+            
+            <!-- Top Header -->
+            <header class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4 md:mb-0">Insights</h1>
+                
+                <div class="flex flex-wrap items-center gap-4">
+                    <!-- Filters -->
+                    <select class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>Select Class</option>
+                        <option>Grade 10 - History</option>
+                        <option>Grade 9 - Math</option>
+                    </select>
+                    <select class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>2023</option>
+                        <option>2022</option>
+                    </select>
+                    <select class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>February</option>
+                        <option>January</option>
+                    </select>
+
+                    <!-- User Profile Dropdown -->
+                    <div class="relative" id="profileDropdownContainer">
+                        <button id="profileButton" class="flex items-center gap-2 bg-white p-2 rounded-lg border border-gray-300">
+                            <img src="https://placehold.co/32x32/E0E7FF/6366F1?text=JC" alt="Jane Cooper" class="w-8 h-8 rounded-full">
+                            <span class="text-sm font-medium">Jane Cooper</span>
+                            <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="profileMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-1 hidden z-10">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Profile</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Settings</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+                
+                <!-- Card 1: Class Attendance -->
+                <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                    <p class="text-sm text-gray-500 mb-1">Average Class Attendance</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900">95%</p>
+                            <span class="text-sm text-green-600 font-medium">+2%</span>
+                            <span class="text-sm text-gray-500">vs last month</span>
+                        </div>
+                        <svg class="w-20 h-10" viewBox="0 0 80 40">
+                            <path d="M 0 30 C 10 30, 15 10, 20 10 C 25 10, 25 20, 30 20 C 35 20, 35 15, 40 15 C 45 15, 45 25, 50 25 C 55 25, 55 10, 60 10 C 65 10, 70 30, 80 30" fill="none" stroke="#34D399" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Card 2: Students Present -->
+                <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                    <p class="text-sm text-gray-500 mb-1">Students Present (Today)</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900">28<span class="text-2xl text-gray-400">/30</span></p>
+                            <span class="text-sm text-green-600 font-medium">+1</span>
+                            <span class="text-sm text-gray-500">vs yesterday</span>
+                        </div>
+                        <svg class="w-20 h-10" viewBox="0 0 80 40">
+                            <path d="M 0 10 C 10 10, 15 30, 20 30 C 25 30, 25 20, 30 20 C 35 20, 35 25, 40 25 C 45 25, 45 15, 50 15 C 55 15, 55 5, 60 5 C 65 5, 70 10, 80 10" fill="none" stroke="#3B82F6" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Card 3: Students Late -->
+                <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                    <p class="text-sm text-gray-500 mb-1">Students Late (Today)</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900">2</p>
+                            <span class="text-sm text-red-600 font-medium">+1</span>
+                            <span class="text-sm text-gray-500">vs yesterday</span>
+                        </div>
+                        <svg class="w-20 h-10" viewBox="0 0 80 40">
+                            <path d="M 0 25 C 10 25, 15 10, 20 10 C 25 10, 25 30, 30 30 C 35 30, 35 20, 40 20 C 45 20, 45 15, 50 15 C 55 15, 55 35, 60 35 C 65 35, 70 20, 80 20" fill="none" stroke="#EF4444" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Card 4: Total Absences -->
+                <div class="bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                    <p class="text-sm text-gray-500 mb-1">Total Absences (February)</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900">14</p>
+                            <span class="text-sm text-green-600 font-medium">-5%</span>
+                            <span class="text-sm text-gray-500">vs last month</span>
+                        </div>
+                        <svg class="w-20 h-10" viewBox="0 0 80 40">
+                            <path d="M 0 10 C 10 10, 15 30, 20 30 C 25 30, 25 15, 30 15 C 35 15, 35 25, 40 25 C 45 25, 45 10, 50 10 C 55 10, 55 20, 60 20 C 65 20, 70 5, 80 5" fill="none" stroke="#F97316" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left Column: Calendar -->
+                <div class="lg:col-span-1 bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                    <h2 class="text-xl font-semibold mb-4">February 2023</h2>
+                    <div class="grid grid-cols-7 gap-1 text-center">
+                        <!-- Calendar Header -->
+                        <span class="text-xs font-medium text-gray-500">Mo</span>
+                        <span class="text-xs font-medium text-gray-500">Tu</span>
+                        <span class="text-xs font-medium text-gray-500">We</span>
+                        <span class="text-xs font-medium text-gray-500">Th</span>
+                        <span class="text-xs font-medium text-gray-500">Fr</span>
+                        <span class="text-xs font-medium text-gray-500">Sa</span>
+                        <span class="text-xs font-medium text-gray-500">Su</span>
+
+                        <!-- Calendar Days -->
+                        <span class="text-gray-400 p-2 rounded-full">30</span>
+                        <span class="text-gray-400 p-2 rounded-full">31</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">1</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100 text-blue-600 font-bold">2</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">3</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">4</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">5</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">6</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">7</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">8</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">9</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">10</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">11</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">12</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">13</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">14</span>
+                        <!-- Today -->
+                        <span class="p-2 rounded-full cursor-pointer bg-blue-600 text-white">15</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">16</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">17</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">18</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">19</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">20</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">21</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">22</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">23</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">24</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">25</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">26</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">27</span>
+                        <span class="p-2 rounded-full cursor-pointer hover:bg-gray-100">28</span>
+                        <span class="text-gray-400 p-2 rounded-full">1</span>
+                        <span class="text-gray-400 p-2 rounded-full">2</span>
+                        <span class="text-gray-400 p-2 rounded-full">3</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Take Attendance -->
+                <div class="lg:col-span-2 bg-white p-5 rounded-xl shadow-md border border-gray-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold">Take Attendance (Today)</h2>
+                        <button id="markAllPresent" class="text-sm bg-blue-50 hover:bg-blue-100 text-blue-600 font-medium py-2 px-3 rounded-lg">Mark All Present</button>
+                    </div>
+
+                    <!-- Student List -->
+                    <div class="max-h-96 overflow-y-auto">
+                        <form id="attendanceForm">
+                            <!-- Student Row -->
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://placehold.co/40x40/E0E7FF/6366F1?text=AS" alt="Student" class="w-10 h-10 rounded-full">
+                                    <span class="font-medium">Alice Smith</span>
+                                </div>
+                                <div class="flex gap-4" data-student-id="1">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student1" value="present" class="w-4 h-4 text-blue-600"> Present</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student1" value="late" class="w-4 h-4 text-orange-500"> Late</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student1" value="absent" class="w-4 h-4 text-red-600"> Absent</label>
+                                </div>
+                            </div>
+                            <!-- Student Row -->
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://placehold.co/40x40/E0E7FF/6366F1?text=BJ" alt="Student" class="w-10 h-10 rounded-full">
+                                    <span class="font-medium">Bob Johnson</span>
+                                </div>
+                                <div class="flex gap-4" data-student-id="2">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student2" value="present" class="w-4 h-4 text-blue-600"> Present</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student2" value="late" class="w-4 h-4 text-orange-500"> Late</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student2" value="absent" class="w-4 h-4 text-red-600"> Absent</label>
+                                </div>
+                            </div>
+                            <!-- ... more students ... -->
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://placehold.co/40x40/E0E7FF/6366F1?text=CW" alt="Student" class="w-10 h-10 rounded-full">
+                                    <span class="font-medium">Charlie Williams</span>
+                                </div>
+                                <div class="flex gap-4" data-student-id="3">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student3" value="present" class="w-4 h-4 text-blue-600"> Present</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student3" value="late" class="w-4 h-4 text-orange-500"> Late</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student3" value="absent" class="w-4 h-4 text-red-600"> Absent</label>
+                                </div>
+                            </div>
+                             <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://placehold.co/40x40/E0E7FF/6366F1?text=DG" alt="Student" class="w-10 h-10 rounded-full">
+                                    <span class="font-medium">David Green</span>
+                                </div>
+                                <div class="flex gap-4" data-student-id="4">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student4" value="present" class="w-4 h-4 text-blue-600"> Present</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student4" value="late" class="w-4 h-4 text-orange-500"> Late</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student4" value="absent" class="w-4 h-4 text-red-600"> Absent</label>
+                                </div>
+                            </div>
+                             <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://placehold.co/40x40/E0E7FF/6366F1?text=EF" alt="Student" class="w-10 h-10 rounded-full">
+                                    <span class="font-medium">Emily Fox</span>
+                                </div>
+                                <div class="flex gap-4" data-student-id="5">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student5" value="present" class="w-4 h-4 text-blue-600"> Present</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student5" value="late" class="w-4 h-4 text-orange-500"> Late</label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="student5" value="absent" class="w-4 h-4 text-red-600"> Absent</label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="mt-6">
+                                <button type="submit" id="submitButton" class="w-full bg-green-600 text-white py-3 px-4 rounded-lg font-semibold text-center shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-75 transition duration-300">
+                                    Submit Attendance
+                                </button>
+                                <div id="submitMessage" class="text-center mt-3 text-sm"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="text-center text-sm text-gray-500 mt-8">
+                Copyright © 2025 OMPASSIVE. All rights reserved. Template by <a href="#" class="text-blue-600">OMPASSIVE</a>.
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // --- Profile Dropdown Logic ---
+        const profileButton = document.getElementById('profileButton');
+        const profileMenu = document.getElementById('profileMenu');
+        const dropdownContainer = document.getElementById('profileDropdownContainer');
+
+        profileButton.addEventListener('click', () => {
+            profileMenu.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!dropdownContainer.contains(event.target)) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+
+        // --- Attendance Form Logic ---
+        const markAllPresentButton = document.getElementById('markAllPresent');
+        const attendanceForm = document.getElementById('attendanceForm');
+        const submitButton = document.getElementById('submitButton');
+        const submitMessage = document.getElementById('submitMessage');
+
+        // Mark All Present
+        markAllPresentButton.addEventListener('click', () => {
+            const presentRadios = attendanceForm.querySelectorAll('input[value="present"]');
+            presentRadios.forEach(radio => {
+                radio.checked = true;
+            });
+        });
+
+        // Form Submission
+        attendanceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show loading state
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            submitMessage.textContent = '';
+            submitMessage.className = 'text-center mt-3 text-sm';
+
+            // Simulate API call
+            setTimeout(() => {
+                // Get all form data (for a real app)
+                const formData = new FormData(attendanceForm);
+                const entries = Object.fromEntries(formData.entries());
+                console.log('Attendance Data:', entries);
+
+                // Show success message
+                submitMessage.textContent = 'Attendance submitted successfully!';
+                submitMessage.classList.add('text-green-600');
+
+                // Restore button
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Attendance';
+
+                // Hide message after 3 seconds
+                setTimeout(() => {
+                    submitMessage.textContent = '';
+                }, 3000);
+
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
